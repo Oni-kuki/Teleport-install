@@ -1,5 +1,5 @@
 sudo apt install docker-cli docker-compose docker.io jq
-
+sudo usermod -aG docker $USER
 mkdir -p ~/teleport/config ~/teleport/data
 
 docker run --hostname localhost --rm \  
@@ -12,4 +12,5 @@ docker run --hostname localhost --name teleport \
   -p 3025:3025 -p 3080:3080 \
   public.ecr.aws/gravitational/teleport-distroless:18.6.1
 
+sleep 10
 curl --insecure https://localhost:3080/webapi/ping | jq
